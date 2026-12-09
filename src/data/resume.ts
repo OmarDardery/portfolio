@@ -32,17 +32,6 @@ export const education: EducationEntry[] = [
 
 export const experiences: ExperienceEntry[] = [
   {
-    role: "Full-Stack Intern & Developer",
-    company: "Nfrtix",
-    location: "Cairo, Egypt",
-    dates: "May 2025 – Jul. 2025",
-    bullets: [
-      "Built backend features to support equipment telemetry and analytics.",
-      "Improved how telemetry data was retrieved for analysis.",
-      "Made hierarchical equipment data easier to explore through visual frontend pages.",
-    ],
-  },
-  {
     role: "Full-Stack Intern",
     company: "ITIDA",
     location: "New Administrative Capital, Egypt",
@@ -51,6 +40,17 @@ export const experiences: ExperienceEntry[] = [
       "Built features that help people book and manage equipment.",
       "Set up a consistent development environment for the application and its services.",
       "Worked with version control and tested changes before integrating them.",
+    ],
+  },
+  {
+    role: "Full-Stack Intern & Developer",
+    company: "Nfrtix",
+    location: "Cairo, Egypt",
+    dates: "May 2025 – Jul. 2025",
+    bullets: [
+      "Built backend features to support equipment telemetry and analytics.",
+      "Improved how telemetry data was retrieved for analysis.",
+      "Made hierarchical equipment data easier to explore through visual frontend pages.",
     ],
   },
 ];

@@ -6,6 +6,10 @@ const dev = process.env.NODE_ENV !== "production";
 
 const server = serve({
   routes: {
+    // Root-level static files, copied to dist/ as-is by build.ts
+    "/og-image.jpg": Bun.file("src/static/og-image.jpg"),
+    "/robots.txt": Bun.file("src/static/robots.txt"),
+    "/sitemap.xml": Bun.file("src/static/sitemap.xml"),
     // Serve index.html for all unmatched routes.
     "/*": index,
   },

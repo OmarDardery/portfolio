@@ -1,8 +1,8 @@
-import dockerIcon from '../public/assets/docker.png';
-import goIcon from '../public/assets/go.png';
-import pythonIcon from '../public/assets/python.png';
-import jenkinsIcon from '../public/assets/jenkins.png';
-import jsIcon from '../public/assets/js.png';
+import dockerIcon from '../public/assets/docker.webp';
+import goIcon from '../public/assets/go.webp';
+import pythonIcon from '../public/assets/python.webp';
+import jenkinsIcon from '../public/assets/jenkins.webp';
+import jsIcon from '../public/assets/js.webp';
 import reactIcon from '../public/assets/react.svg';
 
 export interface Skill {

@@ -79,12 +79,17 @@ function CertificateDisplay({
         <div
           className="fixed inset-0 z-[120] flex items-center justify-center p-4 md:p-10 bg-dark-bg/95 backdrop-blur-md animate-in fade-in duration-200"
           onClick={() => setIsOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${certificate.title} certificate`}
         >
           <div
             className="relative w-full max-w-5xl max-h-[90vh] bg-white dark:bg-dark-surface rounded-3xl overflow-hidden shadow-2xl border border-neutral-200 dark:border-white/10"
             onClick={(event) => event.stopPropagation()}
           >
             <button
+              type="button"
+              autoFocus
               onClick={() => setIsOpen(false)}
               className="absolute top-4 right-4 z-20 p-2 rounded-full bg-black/30 hover:bg-black/50 text-white transition-colors cursor-pointer"
               aria-label="Close certificate"
@@ -110,7 +115,6 @@ function CertificateDisplay({
                 src={certificate.image}
                 alt={`${certificate.title} certificate`}
                 className="w-full h-full object-contain max-h-[80vh]"
-                loading="eager"
               />
             </div>
           </div>
