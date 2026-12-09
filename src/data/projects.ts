@@ -7,34 +7,34 @@ import lukatGif from "../public/projects/lukat-gif.webp";
 import lukatAlbum from "../public/projects/lukat-album.webp";
 import lukatLibrary from "../public/projects/lukat-library.webp";
 import lukatEditor from "../public/projects/lukat-editor.webp";
-import solvex0 from "../public/projects/solvex.png";
-import solvex1 from "../public/projects/solvex1.png";
-import solvex2 from "../public/projects/solvex2.png";
-import solvex3 from "../public/projects/solvex3.png";
-import solvex4 from "../public/projects/solvex4.png";
-import solvex5 from "../public/projects/solvex5.png";
-import solvex6 from "../public/projects/solvex6.png";
+import solvex0 from "../public/projects/solvex.webp";
+import solvex1 from "../public/projects/solvex1.webp";
+import solvex2 from "../public/projects/solvex2.webp";
+import solvex3 from "../public/projects/solvex3.webp";
+import solvex4 from "../public/projects/solvex4.webp";
+import solvex5 from "../public/projects/solvex5.webp";
+import solvex6 from "../public/projects/solvex6.webp";
 
-import engden0 from "../public/projects/engden0.png";
-import engden1 from "../public/projects/engden1.png";
-import engden2 from "../public/projects/engden2.png";
-import engden3 from "../public/projects/engden3.png";
-import engden4 from "../public/projects/engden4.png";
-import engden5 from "../public/projects/engden5.png";
+import engden0 from "../public/projects/engden0.webp";
+import engden1 from "../public/projects/engden1.webp";
+import engden2 from "../public/projects/engden2.webp";
+import engden3 from "../public/projects/engden3.webp";
+import engden4 from "../public/projects/engden4.webp";
+import engden5 from "../public/projects/engden5.webp";
 
-import typologyden0 from "../public/projects/typologyden.png";
-import typologyden1 from "../public/projects/typologyden1.png";
-import typologyden2 from "../public/projects/typologyden2.png";
+import typologyden0 from "../public/projects/typologyden.webp";
+import typologyden1 from "../public/projects/typologyden1.webp";
+import typologyden2 from "../public/projects/typologyden2.webp";
 // typologyden3 is missing in the public/projects folder
-import typologyden4 from "../public/projects/typologyden4.png";
-import typologyden5 from "../public/projects/typologyden5.png";
+import typologyden4 from "../public/projects/typologyden4.webp";
+import typologyden5 from "../public/projects/typologyden5.webp";
 
-import homelab0 from "../public/projects/homelab_proxmox_playground.png";
-import homelab1 from "../public/projects/homelab_cloudflare.png";
-import homelab2 from "../public/projects/homelab_omv_backup.png";
+import homelab0 from "../public/projects/homelab_proxmox_playground.webp";
+import homelab1 from "../public/projects/homelab_cloudflare.webp";
+import homelab2 from "../public/projects/homelab_omv_backup.webp";
 
-import gdg0 from "../public/projects/gdg_golang_workshop_instructor.png";
-import objectDetection0 from "../public/projects/object_detection_application.png";
+import gdg0 from "../public/projects/gdg_golang_workshop_instructor.webp";
+import objectDetection0 from "../public/projects/object_detection_application.webp";
 
 export interface Project {
   title: string;

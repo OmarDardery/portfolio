@@ -212,6 +212,9 @@ export function App() {
             <a href="#work">Work</a>
             <a href="#delivery">How I work</a>
             <a href="#about">About</a>
+            <a href={resumePdf} target="_blank" rel="noreferrer">
+              Résumé
+            </a>
           </div>
           <div className="nav-actions">
             <button
@@ -232,6 +235,7 @@ export function App() {
             </button>
             <button
               className="theme-toggle"
+              type="button"
               onClick={() => setIsDarkMode(!isDarkMode)}
               aria-label={`Switch to ${isDarkMode ? "light" : "dark"} theme`}
             >
