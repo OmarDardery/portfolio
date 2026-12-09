@@ -1,5 +1,11 @@
 import { useEffect, useState } from "react";
-import { portfolioData, courses, education, experiences } from "./data";
+import {
+  portfolioData,
+  awards,
+  courses,
+  education,
+  experiences,
+} from "./data";
 import { CertificateGallery } from "./components/ui/CertificateDisplay";
 import { ExperienceEducation } from "./components/ui/ExperienceEducation";
 import resumePdf from "./public/resume/Omar_Dardir_Resume.pdf";
@@ -420,6 +426,34 @@ export function App() {
                 LinkedIn ↗
               </a>
             </div>
+          </div>
+          <div className="awards-list" aria-label="Awards">
+            {awards.map((award) => (
+              <a
+                key={award.title + award.year}
+                className="award-card"
+                href={award.image}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <img
+                  src={award.image}
+                  alt={`${award.issuer} ${award.year} certificate`}
+                  loading="lazy"
+                />
+                <div>
+                  <p className="eyebrow">
+                    Award · {award.issuer} {award.year}
+                  </p>
+                  <h3>{award.title}</h3>
+                  {award.category && (
+                    <p className="award-meta">{award.category}</p>
+                  )}
+                  <p className="award-project">{award.project}</p>
+                  <p>{award.description}</p>
+                </div>
+              </a>
+            ))}
           </div>
           <details className="background-details">
             <summary>Experience & education</summary>

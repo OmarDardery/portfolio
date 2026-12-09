@@ -19,3 +19,5 @@ export type { Course } from "./courses";
 export { courses } from "./courses";
 export type { EducationEntry, ExperienceEntry } from "./resume";
 export { education, experiences } from "./resume";
+export type { Award } from "./awards";
+export { awards } from "./awards";
