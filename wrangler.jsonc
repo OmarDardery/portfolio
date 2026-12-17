@@ -1,0 +1,17 @@
+{
+	"$schema": "https://unpkg.com/wrangler/config-schema.json",
+	// Static site on Cloudflare Workers (assets only, no Worker script).
+	// Workers Builds runs `bun run build`, then `npx wrangler deploy` uploads dist/.
+	"name": "portfolio",
+	"compatibility_date": "2026-12-17",
+	"assets": {
+		// Output of build.ts (bun run build).
+		"directory": "./dist",
+		// The site is one page with no client-side routes, so unknown paths
+		// return 404, the same as on Vercel today.
+		"not_found_handling": "none"
+	},
+	"observability": {
+		"enabled": true
+	}
+}
