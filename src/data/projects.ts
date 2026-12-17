@@ -36,6 +36,11 @@ import homelab2 from "../public/projects/homelab_omv_backup.png";
 import gdg0 from "../public/projects/gdg_golang_workshop_instructor.png";
 import objectDetection0 from "../public/projects/object_detection_application.png";
 
+import dardexyPrinter from "../public/projects/dardexy-printer.webp";
+import dardexyGantry from "../public/projects/dardexy-gantry.webp";
+import dardexyToolhead from "../public/projects/dardexy-toolhead.webp";
+import dardexyEnclosure from "../public/projects/dardexy-enclosure.webp";
+
 export interface Project {
   title: string;
   status?: string;
@@ -186,6 +191,55 @@ export const projects: Project[] = [
       {
         label: "Live Site",
         url: "https://www.solvex-eui.org/",
+        type: "website",
+      },
+    ],
+  },
+  {
+    title: "Dardexy 3D Printer",
+    status: "In design · 3D printer build",
+    description:
+      "My HyperCube 300 rebuilt as a linear-rail CoreXY printer, with every part modelled in code.",
+    why: "My HyperCube 300 V2 ran on smooth rods. I am converting it to a ZeroG Mercury One.1 gantry on linear rails, with a new Z axis, my own toolhead and an acrylic enclosure, and I wanted every change checked in CAD before I cut or print anything.",
+    usefulness:
+      "Anyone with the same frame can follow the build: the site has a 3D model of the whole machine, an assembly guide and a priced parts list from shops in Cairo. A smaller 200 mm version shares almost every printed part.",
+    detailedAnalysis: [
+      "Wrote the CAD as Python scripts that generate the printed parts, so a change to one size updates every part that depends on it.",
+      "Designed a four-part toolhead that clamps the belts and holds the hotend, both fans and the bed probe. It is modelled and checked but not printed yet.",
+      "Wrote collision checks that run on every change: no part hits another part or a screw, and every screw can be reached with a driver.",
+      "Built a web viewer with GitHub Actions that shows the full machine in 3D, animates the belts and moves the bed through its travel.",
+      "Tuned the Klipper firmware and OrcaSlicer profiles for 250 mm/s and 7000 mm/s² on the printer as it runs today.",
+    ],
+    skills: [
+      "Python",
+      "CAD",
+      "Klipper",
+      "OrcaSlicer",
+      "Three.js",
+      "GitHub Actions",
+      "3D printing",
+    ],
+    imagePaths: [
+      dardexyPrinter,
+      dardexyGantry,
+      dardexyToolhead,
+      dardexyEnclosure,
+    ],
+    imageCaptions: [
+      "Render · the full printer from the build site's 3D model",
+      "Render · the CoreXY gantry on three linear rails",
+      "Render · the four-part hex-clamp toolhead",
+      "Render · the acrylic enclosure and its cut panels",
+    ],
+    links: [
+      {
+        label: "Source code",
+        url: "https://github.com/OmarDardery/Dardexy-3d-printer",
+        type: "github",
+      },
+      {
+        label: "Build site & 3D model",
+        url: "https://omardardery.github.io/Dardexy-3d-printer/",
         type: "website",
       },
     ],
