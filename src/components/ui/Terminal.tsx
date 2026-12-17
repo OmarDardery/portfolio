@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent, KeyboardEvent as ReactKeyboardEvent, ReactNode } from "react";
 import { portfolioData, courses } from "../../data";
+import resumePdf from "../../public/resume/Omar_Dardir_Resume.pdf";
 
 const BANNER = String.raw` ██████╗ ███╗   ███╗ █████╗ ██████╗
 ██╔═══██╗████╗ ████║██╔══██╗██╔══██╗
@@ -324,7 +325,7 @@ export function Terminal({ isDarkMode, onToggleTheme }: TerminalProps) {
           <p className="text-primary/70 dark:text-neutral-300">
             downloading{" "}
             <a
-              href="/resume/Omar_Dardir_Resume.pdf"
+              href={resumePdf}
               download
               className="underline underline-offset-4 text-blue-500 dark:text-blue-400"
             >
@@ -333,7 +334,7 @@ export function Terminal({ isDarkMode, onToggleTheme }: TerminalProps) {
             …
           </p>,
         );
-        window.open("/resume/Omar_Dardir_Resume.pdf", "_blank");
+        window.open(resumePdf, "_blank");
         break;
       case "banner":
         outputs.push(<AsciiArt>{BANNER}</AsciiArt>);
@@ -490,7 +491,7 @@ export function Terminal({ isDarkMode, onToggleTheme }: TerminalProps) {
           </span>
         </div>
         <a
-          href="/resume/Omar_Dardir_Resume.pdf"
+          href={resumePdf}
           download
           onClick={(event) => event.stopPropagation()}
           className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary/20 dark:border-white/10 text-primary/70 dark:text-neutral-200 font-bold text-[10px] uppercase tracking-widest hover:scale-105 active:scale-95 transition-all"
