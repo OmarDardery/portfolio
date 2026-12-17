@@ -10,6 +10,7 @@ import {
   TinyTerminal,
 } from "./components/personality/PlayfulDetails";
 import { PhotoGallery } from "./components/personality/PhotoGallery";
+import { BrandIcon } from "./components/ui/BrandIcon";
 import "./index.css";
 
 const services = [
@@ -52,6 +53,11 @@ const services = [
     ],
   },
 ];
+const coverText: Record<string, string> = {
+  Nixlab: "Infrastructure, made repeatable.",
+  "IEEE EUI Website": "A home for the community.",
+  "Tasbeeh Counter": "Count tasbeeh over any app.",
+};
 const projectServices: Record<string, string> = {
   "IEEE EUI Website": "Website development",
   Solvex: "Custom web application",
@@ -132,11 +138,7 @@ export function App() {
         </div>
       ) : (
         <div className="work-cover" aria-hidden="true">
-          <span>
-            {project.title === "Nixlab"
-              ? "Infrastructure, made repeatable."
-              : "A home for the community."}
-          </span>
+          <span>{coverText[project.title] ?? project.title}</span>
           <span className="cover-name">
             {project.title === "Nixlab" ? "nixlab /" : "IEEE EUI ↗"}
           </span>
@@ -346,7 +348,10 @@ export function App() {
           <MatrixRain playing={playing} />
           <div className="shell delivery-content">
             <div className="section-heading">
-              <h2>From brief to launch</h2>
+              <h2 className="heading-with-icon">
+                <BrandIcon name="infrastructure" size={28} />
+                From brief to launch
+              </h2>
             </div>
             <ol className="delivery-steps">
               {[
@@ -383,7 +388,10 @@ export function App() {
         <section className="shell section" id="work">
           <div className="section-heading heading-row">
             <div>
-              <h2>Selected work</h2>
+              <h2 className="heading-with-icon">
+                <BrandIcon name="projects" size={28} />
+                Selected work
+              </h2>
             </div>
             <a
               className="text-link"
@@ -441,7 +449,10 @@ export function App() {
         <section className="contact-section" id="contact">
           <div className="shell contact-layout">
             <div>
-              <h2>Have a project?</h2>
+              <h2 className="heading-with-icon">
+                <BrandIcon name="contact" size={28} />
+                Have a project?
+              </h2>
               <p>Send the idea, timeline, and what you already have.</p>
             </div>
             <a

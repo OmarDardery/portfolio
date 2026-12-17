@@ -1,31 +1,75 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 @theme {
+  /* Brand tokens for Tailwind utilities (bg-surface, text-ink, border-line, font-display...). */
   --color-primary: #112940;
   --color-dark-bg: #0b1724;
-  --color-dark-surface: #162638;
-  --color-dark-text: #f0f3f7;
-  --color-light-bg: #f7f8fa;
+  --color-dark-surface: #112940;
+  --color-dark-text: #f4eee1;
+  --color-light-bg: #f7f2e8;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-beige: var(--beige);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-error: var(--error);
+  --color-error-fill: var(--error-fill);
+  --font-display: "Newsreader", Georgia, serif;
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
 }
+/* Omar El-Dardery brand: cream (light, default) and navy (dark). Build with these names, not raw hex. */
 :root {
-  --page: #f7f8fa;
-  --surface: #fff;
-  --ink: #152d43;
-  --muted: #536575;
-  --line: #dce2e8;
+  --page: #f7f2e8;
+  --surface: #fffcf6;
+  --beige: #eee5d3;
+  --panel: #112940;
+  --panel-dot: #2a4566;
+  --panel-line: #2e4a6b;
+  --on-panel: #f4eee1;
+  --on-panel-muted: #d3c8b2;
+  --on-panel-accent: #8eb8ff;
+  --ink: #112940;
+  --muted: #4b5a69;
+  --line: #ded3be;
   --accent: #285dcb;
-  --tint: #eaf0fa;
+  --on-accent: #fffcf6;
+  --success: #2f6b3a;
+  --warning: #8a5a00;
+  --error: #ce2029;
+  --error-fill: #ce2029;
+  --on-error: #ffffff;
+  --tint: var(--beige);
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
   scroll-behavior: smooth;
   scroll-padding-top: 95px;
 }
 :root.dark {
   --page: #0b1724;
-  --surface: #112131;
-  --ink: #f0f3f7;
-  --muted: #a8b7c7;
-  --line: #283b4c;
+  --surface: #112940;
+  --beige: #1b3350;
+  --panel: #1b3350;
+  --panel-dot: #2e4a6b;
+  --panel-line: #34577c;
+  --on-panel: #f4eee1;
+  --on-panel-muted: #d3c8b2;
+  --on-panel-accent: #8eb8ff;
+  --ink: #f4eee1;
+  --muted: #d3c8b2;
+  --line: #263f57;
   --accent: #8eb8ff;
-  --tint: #152d46;
+  --on-accent: #0b1724;
+  --success: #8fd18f;
+  --warning: #f2c66b;
+  --error: #ff6b6b;
+  --error-fill: #ce2029;
+  --on-error: #ffffff;
 }
 * {
   box-sizing: border-box;
@@ -1778,5 +1822,249 @@ summary::marker {
   }
   .delivery-steps li:last-child .flow-arrow {
     display: none;
+  }
+}
+/* Brand: navy and cream, Blueprint blue, Newsreader / Geist / Geist Mono.
+   Pill buttons (Vercel), thin-border cards on cream (Claude), one navy dot panel (Cloudflare). */
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01";
+}
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+h1,
+h2,
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+h1 em,
+.delivery-section h2 em {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+}
+.photo-note > span {
+  font-family: var(--font-display);
+}
+h3 {
+  font-family: var(--font-sans);
+}
+.eyebrow,
+.hero .eyebrow,
+.item-number,
+.project-number,
+.project-status,
+.service-includes > span,
+.flow-number,
+.aside-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.heading-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+.heading-with-icon .brand-icon {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+.nav-links {
+  font-size: 15px;
+}
+.nav-contact,
+.text-link,
+.service-cta,
+.project-links {
+  font-weight: 500;
+}
+.text-link,
+.service-cta,
+.project-links {
+  font-size: 14px;
+}
+
+/* Buttons and badges: pills. */
+.button {
+  border-radius: var(--radius-pill);
+  min-height: 46px;
+  padding: 12px 22px;
+  gap: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.button-primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--page);
+}
+.button-primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.button-secondary {
+  background: transparent;
+  color: var(--ink);
+}
+.button-secondary:hover {
+  background: var(--beige);
+}
+.theme-toggle,
+.play-toggle,
+.lightbox-controls button,
+.lightbox-caption button {
+  border-radius: var(--radius-pill);
+}
+.play-toggle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 8px 12px;
+}
+.hero-tags span,
+.service-includes li,
+.service-includes li:first-child,
+.technology-list span,
+.standards-strip > div {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  border-radius: var(--radius-pill);
+  padding: 5px 11px;
+}
+.technology-list span {
+  background: var(--beige);
+  color: var(--ink);
+}
+
+/* Cards: thin border on cream, no shadow. */
+.services-section {
+  background: var(--page);
+}
+.service-offering,
+.service-offering:first-child,
+.work-card {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: none;
+}
+.work-card {
+  transition: border-color 0.2s;
+}
+.work-card:hover,
+.service-offering:hover {
+  border-color: var(--muted);
+}
+.project-gallery button,
+.project-gallery img {
+  border-radius: var(--radius-md);
+}
+.photo-lightbox {
+  border-radius: var(--radius-lg);
+}
+.portrait-frame {
+  border-radius: var(--radius-md);
+  box-shadow: 10px 13px 0 var(--beige);
+}
+.portrait-frame > img {
+  border-radius: var(--radius-sm);
+}
+.photo-sticker {
+  background: var(--beige);
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font-mono);
+  border-radius: var(--radius-sm);
+}
+.contact-section {
+  background: var(--beige);
+}
+
+/* The one navy panel per page, with a fine dot texture. */
+.delivery-section {
+  background-color: var(--panel);
+  background-image: radial-gradient(var(--panel-dot) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  color: var(--on-panel);
+  border-block: 0;
+}
+.delivery-section .heading-with-icon .brand-icon,
+.delivery-section h2 em,
+.delivery-section .eyebrow,
+.delivery-steps li > span,
+.flow-arrow {
+  color: var(--on-panel-accent);
+}
+.delivery-intro,
+.delivery-steps p,
+.standards-strip > span,
+.ai-delivery-note > p {
+  color: var(--on-panel-muted);
+}
+.ai-delivery-note > span {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--on-panel);
+}
+.delivery-steps li {
+  border: 1px solid var(--panel-line);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+}
+.flow-arrow {
+  background: var(--panel);
+}
+.standards-strip,
+.ai-delivery-note {
+  border-color: var(--panel-line);
+}
+.standards-strip > div {
+  border-color: var(--panel-line);
+  background: var(--panel);
+  color: var(--on-panel);
+}
+.tiny-terminal {
+  border-radius: var(--radius-md);
+  border-color: var(--panel-line);
+}
+.tiny-terminal > summary,
+.terminal-body,
+.terminal-body button {
+  font-family: var(--font-mono);
+}
+.terminal-body button {
+  border-radius: var(--radius-pill);
+}
+.terminal-output .terminal-error {
+  color: #ff6b6b;
+}
+@media (max-width: 720px) {
+  .wordmark {
+    font-size: 21px;
+  }
+  .heading-with-icon {
+    gap: 10px;
+  }
+  .ai-delivery-note > span {
+    font-size: 19px;
   }
 }
