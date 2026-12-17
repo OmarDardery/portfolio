@@ -158,7 +158,16 @@ export function TinyTerminal() {
       <div className="terminal-body">
         <div className="terminal-output" role="log" aria-live="polite">
           {lines.map((line, i) => (
-            <p key={i}>{line}</p>
+            <p
+              key={i}
+              className={
+                line.startsWith("Command not found")
+                  ? "terminal-error"
+                  : undefined
+              }
+            >
+              {line}
+            </p>
           ))}
         </div>
         <form onSubmit={run}>

@@ -43,11 +43,11 @@ function CertificateDisplay({
         onKeyDown={handleKeyDown}
         role="button"
         tabIndex={0}
-        className={`group w-full flex flex-col md:flex-row lg:flex-col gap-5 md:gap-8 rounded-2xl border border-primary/10 dark:border-white/5 bg-white dark:bg-dark-surface p-5 md:p-6 shadow-sm hover:shadow-lg transition-shadow cursor-pointer ${className ?? ""}`}
+        className={`group w-full flex flex-col md:flex-row lg:flex-col gap-5 md:gap-8 rounded-3xl border border-line bg-surface p-5 md:p-6 transition-colors hover:border-accent cursor-pointer ${className ?? ""}`}
         aria-label={`Open ${certificate.title} certificate`}
       >
         <div className="w-full md:w-64 lg:w-full shrink-0">
-          <div className="relative aspect-video md:aspect-[4/3] lg:aspect-video overflow-hidden rounded-xl bg-primary/5 dark:bg-dark-bg/40 border border-primary/10 dark:border-white/5 p-2">
+          <div className="relative aspect-video md:aspect-[4/3] lg:aspect-video overflow-hidden rounded-xl bg-beige border border-line p-2">
             <img
               src={certificate.image}
               alt={`${certificate.title} certificate`}
@@ -59,16 +59,16 @@ function CertificateDisplay({
 
         <div className="flex flex-col justify-between gap-4 text-left">
           <div className="space-y-3">
-            <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-primary/5 dark:bg-white/5 border border-primary/10 dark:border-white/10 text-[10px] font-black uppercase tracking-[0.2em] text-primary dark:text-blue-400">
+            <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-beige border border-line font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-ink">
               {certificate.type}
             </span>
-            <h3 className="text-2xl md:text-3xl font-black tracking-tight text-primary dark:text-dark-text">
+            <h3 className="text-2xl md:text-3xl font-display font-medium tracking-tight text-ink">
               {certificate.title}
             </h3>
-            <p className="text-sm md:text-base leading-relaxed text-primary/60 dark:text-neutral-400 font-medium">
+            <p className="text-sm md:text-base leading-relaxed text-muted font-medium">
               {certificate.description}
             </p>
-            <p className="text-xs md:text-sm font-semibold uppercase tracking-[0.2em] text-primary/40 dark:text-neutral-500">
+            <p className="text-xs md:text-sm font-medium uppercase tracking-[0.06em] font-mono text-muted">
               {certificate.provider}
             </p>
           </div>
@@ -81,7 +81,7 @@ function CertificateDisplay({
           onClick={() => setIsOpen(false)}
         >
           <div
-            className="relative w-full max-w-5xl max-h-[90vh] bg-white dark:bg-dark-surface rounded-3xl overflow-hidden shadow-2xl border border-neutral-200 dark:border-white/10"
+            className="relative w-full max-w-5xl max-h-[90vh] bg-surface rounded-3xl overflow-hidden border border-line"
             onClick={(event) => event.stopPropagation()}
           >
             <button
@@ -153,10 +153,10 @@ export function CertificateGallery({
     <section className={`space-y-6 md:space-y-8 ${className ?? ""}`}>
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
         <div className="space-y-2">
-          <h2 className="text-3xl md:text-4xl font-black tracking-tight text-primary dark:text-dark-text">
+          <h2 className="text-3xl md:text-4xl font-display font-medium tracking-tight text-ink">
             {title}
           </h2>
-          <p className="text-[11px] font-black uppercase tracking-[0.35em] text-primary/50 dark:text-neutral-500">
+          <p className="text-[11px] font-medium uppercase tracking-[0.06em] font-mono text-muted">
             {filteredCertificates.length} of {certificates.length} shown
           </p>
         </div>
@@ -165,10 +165,10 @@ export function CertificateGallery({
           <button
             type="button"
             onClick={() => setSelectedSkill("All")}
-            className={`px-3 py-1.5 rounded-full border text-[10px] font-black uppercase tracking-[0.2em] transition-all ${
+            className={`px-3 py-1.5 rounded-full border text-[10px] font-medium uppercase tracking-[0.06em] transition-all ${
               selectedSkill === "All"
-                ? "bg-primary text-white border-primary dark:bg-blue-600 dark:border-blue-500"
-                : "bg-white dark:bg-dark-surface border-primary/20 dark:border-white/10 text-primary/60 dark:text-neutral-400 hover:border-primary/40"
+                ? "bg-ink text-page border-ink"
+                : "bg-surface border-line text-muted hover:border-accent hover:text-ink"
             }`}
             aria-pressed={selectedSkill === "All"}
           >
@@ -179,10 +179,10 @@ export function CertificateGallery({
               key={skill}
               type="button"
               onClick={() => setSelectedSkill(skill)}
-              className={`px-3 py-1.5 rounded-full border text-[10px] font-black uppercase tracking-[0.15em] transition-all ${
+              className={`px-3 py-1.5 rounded-full border text-[10px] font-medium uppercase tracking-[0.06em] transition-all ${
                 selectedSkill === skill
-                  ? "bg-primary text-white border-primary dark:bg-blue-600 dark:border-blue-500"
-                  : "bg-white dark:bg-dark-surface border-primary/20 dark:border-white/10 text-primary/60 dark:text-neutral-400 hover:border-primary/40"
+                  ? "bg-ink text-page border-ink"
+                  : "bg-surface border-line text-muted hover:border-accent hover:text-ink"
               }`}
               aria-pressed={selectedSkill === skill}
             >
@@ -203,7 +203,7 @@ export function CertificateGallery({
       </div>
 
       {filteredCertificates.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-primary/20 dark:border-white/10 p-6 text-sm text-primary/60 dark:text-neutral-400">
+        <div className="rounded-3xl border border-dashed border-line p-6 text-sm text-muted">
           No certificates match this skill yet.
         </div>
       )}
