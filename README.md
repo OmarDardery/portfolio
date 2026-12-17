@@ -26,6 +26,17 @@ bun run build
 
 The production output is `dist/`; the existing Vercel project deploys the default branch.
 
+### Cloudflare Workers
+
+`wrangler.jsonc` serves `dist/` as static assets on Cloudflare Workers (no Worker script).
+Workers Builds settings: build command `bun run build`, deploy command `npx wrangler deploy`,
+preview command `npx wrangler preview`. To try it locally:
+
+```sh
+bun run build
+npx wrangler dev
+```
+
 ## Edit content
 
 | Path                          | Purpose                                                        |
