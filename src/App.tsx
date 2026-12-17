@@ -53,6 +53,11 @@ const services = [
     ],
   },
 ];
+const coverText: Record<string, string> = {
+  Nixlab: "Infrastructure, made repeatable.",
+  "IEEE EUI Website": "A home for the community.",
+  "Tasbeeh Counter": "Count tasbeeh over any app.",
+};
 const projectServices: Record<string, string> = {
   "IEEE EUI Website": "Website development",
   Solvex: "Custom web application",
@@ -133,11 +138,7 @@ export function App() {
         </div>
       ) : (
         <div className="work-cover" aria-hidden="true">
-          <span>
-            {project.title === "Nixlab"
-              ? "Infrastructure, made repeatable."
-              : "A home for the community."}
-          </span>
+          <span>{coverText[project.title] ?? project.title}</span>
           <span className="cover-name">
             {project.title === "Nixlab" ? "nixlab /" : "IEEE EUI ↗"}
           </span>

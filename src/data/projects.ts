@@ -245,6 +245,25 @@ export const projects: Project[] = [
     ],
   },
   {
+    title: "Tasbeeh Counter",
+    status: "Android app",
+    description:
+      "An Android app that counts tasbeeh from a floating bubble over any other app.",
+    why: "I wanted to keep count of tasbeeh while using my phone for other things, without opening a separate app each time.",
+    usefulness:
+      "The counter stays on screen over whatever app is open, so a tap adds one and the count is always visible. It works in Arabic and English.",
+    detailedAnalysis: [
+      "A floating bubble over other apps: tap to add one, drag to move it, long-press for a menu.",
+      "Counts in the tasbeeh cycle of 33, 33 and 34, or as one open-ended count.",
+      "The volume keys can count too, so the screen doesn't have to be touched.",
+      "Keeps a daily history of counts.",
+      "Shows the count in a pill at the top of the screen and, from version 1.1, as a Live Update chip in the Android 16 status bar.",
+    ],
+    skills: ["Kotlin", "Android"],
+    imagePaths: [],
+    links: [],
+  },
+  {
     title: "EngDen",
     hidden: true,
     description:
