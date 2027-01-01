@@ -1,17 +1,18 @@
 # Omar El-Dardery · Portfolio
 
-### Useful software. Simpler systems. A little personality.
+### Solutions engineer. Whole projects, in hardware, software or both.
 
-My portfolio leads with services: website development, custom software, deployment,
-domain setup, and automation. Selected projects provide examples of the work.
+My portfolio leads with whole projects: taking a problem, planning the solution and
+leading the work until it runs. Each project says what the problem was, what was built
+and what my own part was.
 It also explains how I steer coding agents while owning the review and delivery.
 
 [Visit the portfolio](https://portfolio.dardery.work/)
 
 ## What is inside
 
-- Selected web, infrastructure, and hardware projects, with photos and expandable details.
-- A practical delivery workflow: Git, repeatable environments, checks, deployment, and handover.
+- Selected hardware and software projects, with photos and expandable details.
+- How I run a project: understand, plan, build, hand over.
 - A photo, scroll-driven gears, Matrix-style technical section, and a small interactive terminal.
 - Light/dark themes, a decorative-motion switch, and reduced-motion support.
 - Experience, education, certificates, and résumé access.

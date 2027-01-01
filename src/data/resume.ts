@@ -20,7 +20,7 @@ export const education: EducationEntry[] = [
     program: "Bachelor of Computer Engineering",
     location: "New Administrative Capital, Egypt",
     dates: "Oct. 2023 – Present",
-    highlights: ["GPA: 3.71"],
+    highlights: ["GPA: 3.70"],
   },
   {
     institution: "University of California, Irvine (Coursera Specialization)",

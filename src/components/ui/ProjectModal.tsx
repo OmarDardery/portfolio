@@ -116,13 +116,13 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               <div className="rounded-2xl border border-primary/15 dark:border-blue-500/25 bg-primary/[0.03] dark:bg-blue-500/[0.05] p-5 md:p-6">
                 <h3 className="text-[10px] font-black uppercase tracking-[0.35em] text-primary dark:text-blue-400 mb-3">Why This Stack</h3>
                 <p className="text-sm md:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed font-medium">
-                  {project.why}
+                  {project.problem}
                 </p>
               </div>
               <div className="rounded-2xl border border-neutral-300 dark:border-white/20 bg-neutral-100/60 dark:bg-white/[0.04] p-5 md:p-6">
                 <h3 className="text-[10px] font-black uppercase tracking-[0.35em] text-primary dark:text-blue-400 mb-3">Usefulness</h3>
                 <p className="text-sm md:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed font-medium">
-                  {project.usefulness}
+                  {project.solution}
                 </p>
               </div>
             </div>

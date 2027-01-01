@@ -130,9 +130,9 @@ export function TinyTerminal() {
     const answers: Record<string, string> = {
       help: "whoami · stack · ship · lukat · sudo hire omar · clear",
       whoami:
-        "Omar. Builds software, teaches Go, gives old laptops new responsibilities.",
-      stack: "Docker + Compose · Git · Linux · Python · Go · React · NixOS",
-      ship: "Brief → build → review → test → deploy → document. Then fix the thing nobody mentioned in the brief.",
+        "Omar. Solutions engineer. Builds printers, apps and whatever the problem needs.",
+      stack: "CAD · 3D printing · ESP32 · Python · Go · Rust · React · Linux",
+      ship: "Understand → plan → build → test → hand over. Then fix the thing nobody mentioned in the brief.",
       lukat:
         "A little wireless display with a lot of personality. Your headphones may now have hobbies.",
       "sudo hire omar":

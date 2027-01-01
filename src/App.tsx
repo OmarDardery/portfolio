@@ -16,54 +16,46 @@ import "./index.css";
 const services = [
   {
     number: "01",
-    title: "Websites",
-    short: "Website development",
-    description: "Business sites, portfolios, and landing pages.",
-    deliverables: [
-      "Mobile-ready",
-      "Contact forms",
-      "SEO basics",
-      "Easy updates",
-    ],
+    title: "Whole projects",
+    short: "A whole project",
+    description:
+      "You bring the problem. I plan the solution and the budget, then lead the work until it runs.",
+    deliverables: ["Requirements", "Plan & budget", "Building", "Handover"],
   },
   {
     number: "02",
-    title: "Custom software",
-    short: "Custom software",
-    description: "Web apps, dashboards, and tools for your workflow.",
-    deliverables: ["Accounts", "Databases", "APIs", "Internal tools"],
+    title: "Hardware & devices",
+    short: "Hardware or a device",
+    description:
+      "Prototypes, 3D-printed parts and small connected devices, with the software that runs them.",
+    deliverables: ["CAD", "3D printing", "ESP32 boards", "Firmware"],
   },
   {
     number: "03",
-    title: "Deployment & domains",
-    short: "Deployment and domains",
-    description: "Get your project online, on your own domain.",
-    deliverables: ["Hosting", "DNS & domains", "HTTPS", "Launch checks"],
+    title: "Software",
+    short: "Software",
+    description:
+      "Full-stack systems, from the page people see to the database behind it.",
+    deliverables: ["Websites", "Web & mobile apps", "Databases", "Automation"],
   },
   {
     number: "04",
-    title: "Automation",
-    short: "Automation and integrations",
-    description: "Connect your tools. Cut repetitive work.",
-    deliverables: [
-      "Scripts",
-      "Integrations",
-      "Repeatable setups",
-      "AI workflows",
-    ],
+    title: "Launch & handover",
+    short: "Launch and handover",
+    description:
+      "I test it, get it running, and leave you notes so you can use it without me.",
+    deliverables: ["Testing", "Going live", "Domain setup", "Written guide"],
   },
 ];
 const coverText: Record<string, string> = {
-  Nixlab: "Infrastructure, made repeatable.",
-  "IEEE EUI Website": "A home for the community.",
   "Tasbeeh Counter": "Count tasbeeh over any app.",
 };
-const projectServices: Record<string, string> = {
-  "IEEE EUI Website": "Website development",
-  Solvex: "Custom web application",
-  Nixlab: "Deployment & infrastructure",
-  Lukat: "Software & connected devices",
-};
+const featured = [
+  "Dardexy 3D Printer",
+  "Lukat",
+  "Wearable Memory Assistant",
+  "Solvex",
+];
 
 export function App() {
   const [playing, setPlaying] = useState(() => {
@@ -97,7 +89,6 @@ export function App() {
 
   const { personalInfo } = portfolioData;
   const projects = portfolioData.projects.filter((project) => !project.hidden);
-  const featured = ["IEEE EUI Website", "Solvex", "Nixlab", "Lukat"];
   const selected = featured
     .map((title) => projects.find((project) => project.title === title))
     .filter((project) => project !== undefined);
@@ -139,17 +130,11 @@ export function App() {
       ) : (
         <div className="work-cover" aria-hidden="true">
           <span>{coverText[project.title] ?? project.title}</span>
-          <span className="cover-name">
-            {project.title === "Nixlab" ? "nixlab /" : "IEEE EUI ↗"}
-          </span>
+          <span className="cover-name">{project.title}</span>
         </div>
       )}
       <div className="work-body">
-        {(projectServices[project.title] || project.status) && (
-          <span className="project-status">
-            {projectServices[project.title] ?? project.status}
-          </span>
-        )}
+        <span className="project-status">{project.status}</span>
         <div className="work-title">
           <span className="project-number">
             {String(index + 1).padStart(2, "0")}
@@ -173,13 +158,22 @@ export function App() {
             ))}
         </div>
         <details className="project-detail">
-          <summary>Behind the project</summary>
-          <p>{project.why}</p>
-          <ul>
-            {project.detailedAnalysis.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+          <summary>Problem, solution and my part</summary>
+          <dl className="project-story">
+            <dt>The problem</dt>
+            <dd>{project.problem}</dd>
+            <dt>The solution</dt>
+            <dd>{project.solution}</dd>
+            <dt>My part</dt>
+            <dd>{project.role}</dd>
+          </dl>
+          {project.detailedAnalysis.length > 0 && (
+            <ul>
+              {project.detailedAnalysis.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          )}
           <div className="technology-list" aria-label="Technologies">
             {project.skills.map((skill) => (
               <span key={skill}>{skill}</span>
@@ -210,7 +204,7 @@ export function App() {
             Omar El-Dardery<span aria-hidden="true">.</span>
           </a>
           <div className="nav-links">
-            <a href="#services">Services</a>
+            <a href="#services">What I do</a>
             <a href="#work">Work</a>
             <a href="#delivery">How I work</a>
             <a href="#about">About</a>
@@ -250,16 +244,17 @@ export function App() {
           <div className="hero-copy">
             <p className="eyebrow">Omar El-Dardery · Cairo, Egypt</p>
             <h1 id="hero-title">
-              Full-Stack
+              Solutions
               <br />
-              <em>Developer.</em>
+              <em>Engineer.</em>
             </h1>
             <p className="hero-description">
-              I build websites and software, then get them live on your domain.
+              Bring me a problem. I work out the solution and lead the project
+              until it runs, in hardware, software or both.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#services">
-                View services <span aria-hidden="true">↓</span>
+                What I do <span aria-hidden="true">↓</span>
               </a>
               <a
                 className="button button-secondary"
@@ -269,9 +264,9 @@ export function App() {
               </a>
             </div>
             <div className="hero-tags">
-              <span>Websites</span>
+              <span>Hardware</span>
               <span>Software</span>
-              <span>Deployment</span>
+              <span>Start to finish</span>
             </div>
           </div>
           <aside className="portrait-block" aria-label="Meet Omar">
@@ -307,8 +302,8 @@ export function App() {
         <section className="services-section" id="services">
           <div className="shell services-layout">
             <div className="services-intro">
-              <h2>Services</h2>
-              <p>One task or the full project.</p>
+              <h2>What I do</h2>
+              <p>One part, or the whole project.</p>
               <a
                 className="text-link"
                 href={`mailto:${personalInfo.email}?subject=Let%E2%80%99s%20discuss%20a%20project`}
@@ -350,15 +345,15 @@ export function App() {
             <div className="section-heading">
               <h2 className="heading-with-icon">
                 <BrandIcon name="infrastructure" size={28} />
-                From brief to launch
+                From problem to handover
               </h2>
             </div>
             <ol className="delivery-steps">
               {[
-                ["01", "Scope", "Agree on features."],
-                ["02", "Build", "Develop the product."],
-                ["03", "Check", "Test key flows."],
-                ["04", "Launch", "Deploy. Connect the domain."],
+                ["01", "Understand", "Agree on the problem and the result."],
+                ["02", "Plan", "Pick the approach, budget and people."],
+                ["03", "Build", "Lead the work. Bring in specialists."],
+                ["04", "Hand over", "Test it, launch it, explain it."],
               ].map(([n, title, body]) => (
                 <li key={n}>
                   <span className="flow-number">{n}</span>
@@ -371,12 +366,12 @@ export function App() {
               ))}
             </ol>
             <div className="standards-strip">
-              <span>Built with</span>
-              <div>Docker / Compose</div>
-              <div>Git / GitHub</div>
-              <div>Linux</div>
-              <div>CI checks</div>
-              <div>Setup notes</div>
+              <span>I work with</span>
+              <div>CAD</div>
+              <div>3D printing</div>
+              <div>ESP32</div>
+              <div>Web & mobile apps</div>
+              <div>Databases</div>
             </div>
             <div className="ai-delivery-note" id="approach">
               <span>AI-assisted. Human-reviewed.</span>
@@ -418,7 +413,11 @@ export function App() {
             </div>
             <div>
               <p>Computer engineering student at EUI, Cairo.</p>
-              <p>Web platforms. Infrastructure. A Go workshop with GDG.</p>{" "}
+              <p>
+                I like taking a whole problem and working out the answer, then
+                leading the build and bringing in people who know the parts I
+                don’t.
+              </p>{" "}
               <a
                 className="text-link"
                 href="https://www.linkedin.com/in/omar-el-dardery-96924b2a2"
@@ -451,9 +450,9 @@ export function App() {
             <div>
               <h2 className="heading-with-icon">
                 <BrandIcon name="contact" size={28} />
-                Have a project?
+                Have a problem to solve?
               </h2>
-              <p>Send the idea, timeline, and what you already have.</p>
+              <p>Tell me what you need, by when, and what you already have.</p>
             </div>
             <a
               className="button button-primary"
