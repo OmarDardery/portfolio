@@ -11,6 +11,8 @@
 		// return 404, the same as on Vercel today.
 		"not_found_handling": "none"
 	},
+	// Lets `wrangler preview` build a preview for each pull request.
+	"previews": {},
 	"observability": {
 		"enabled": true
 	}
