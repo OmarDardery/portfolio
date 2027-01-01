@@ -94,103 +94,111 @@ export function App() {
     .filter((project) => project !== undefined);
   const more = projects.filter((project) => !featured.includes(project.title));
 
-  const renderProject = (project: (typeof projects)[number], index: number) => (
-    <article className="work-card" key={project.title}>
-      {project.title === "Lukat" ? (
-        <div
-          className="lukat-proof-cover"
-          aria-label="Lukat prototype cutout and actual mobile app"
-        >
-          <div className="lukat-device">
+  const renderProject = (project: (typeof projects)[number], index: number) => {
+    const isFeatured = featured.includes(project.title);
+    const story = (
+      <dl className="project-story">
+        <dt>The problem</dt>
+        <dd>{project.problem}</dd>
+        <dt>The solution</dt>
+        <dd>{project.solution}</dd>
+        <dt>My part</dt>
+        <dd>{project.role}</dd>
+      </dl>
+    );
+    return (
+      <article className="work-card" key={project.title}>
+        {project.title === "Lukat" ? (
+          <div
+            className="lukat-proof-cover"
+            aria-label="Lukat prototype cutout and actual mobile app"
+          >
+            <div className="lukat-device">
+              <img
+                src={project.imagePaths[0]}
+                alt="Lukat round display, isolated from the original prototype photo"
+                loading="lazy"
+              />
+            </div>
+            <div className="lukat-app">
+              <img
+                src={project.imagePaths[2]}
+                alt="Actual Lukat app with the dog at a terminal GIF"
+                loading="lazy"
+              />
+            </div>
+            <span className="lukat-cover-label">lukat / prototype + app</span>
+          </div>
+        ) : project.imagePaths.length > 0 ? (
+          <div className="work-image">
             <img
               src={project.imagePaths[0]}
-              alt="Lukat round display, isolated from the original prototype photo"
+              alt={project.imageCaptions?.[0] ?? `${project.title} interface`}
               loading="lazy"
+              width="1200"
+              height="675"
             />
           </div>
-          <div className="lukat-app">
-            <img
-              src={project.imagePaths[2]}
-              alt="Actual Lukat app with the dog at a terminal GIF"
-              loading="lazy"
-            />
+        ) : (
+          <div className="work-cover" aria-hidden="true">
+            <span>{coverText[project.title] ?? project.title}</span>
+            <span className="cover-name">{project.title}</span>
           </div>
-          <span className="lukat-cover-label">lukat / prototype + app</span>
-        </div>
-      ) : project.imagePaths.length > 0 ? (
-        <div className="work-image">
-          <img
-            src={project.imagePaths[0]}
-            alt={project.imageCaptions?.[0] ?? `${project.title} interface`}
-            loading="lazy"
-            width="1200"
-            height="675"
-          />
-        </div>
-      ) : (
-        <div className="work-cover" aria-hidden="true">
-          <span>{coverText[project.title] ?? project.title}</span>
-          <span className="cover-name">{project.title}</span>
-        </div>
-      )}
-      <div className="work-body">
-        <span className="project-status">{project.status}</span>
-        <div className="work-title">
-          <span className="project-number">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-          <h3>{project.title}</h3>
-        </div>
-        <p>{project.description}</p>
-
-        <div className="project-links">
-          {project.links
-            .filter((link) => link.type !== "linkedin")
-            .map((link) => (
-              <a
-                href={link.url}
-                key={link.url}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {link.label} <span aria-hidden="true">↗</span>
-              </a>
-            ))}
-        </div>
-        <details className="project-detail">
-          <summary>Problem, solution and my part</summary>
-          <dl className="project-story">
-            <dt>The problem</dt>
-            <dd>{project.problem}</dd>
-            <dt>The solution</dt>
-            <dd>{project.solution}</dd>
-            <dt>My part</dt>
-            <dd>{project.role}</dd>
-          </dl>
-          {project.detailedAnalysis.length > 0 && (
-            <ul>
-              {project.detailedAnalysis.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          )}
-          <div className="technology-list" aria-label="Technologies">
-            {project.skills.map((skill) => (
-              <span key={skill}>{skill}</span>
-            ))}
-          </div>
-        </details>
-        {project.imagePaths.length > 0 && (
-          <details className="photos-details">
-            <summary>
-              Photos & screenshots <span>({project.imagePaths.length})</span>
-            </summary>
-            <PhotoGallery project={project} />
-          </details>
         )}
-      </div>
-    </article>
-  );
+        <div className="work-body">
+          <span className="project-status">{project.status}</span>
+          <div className="work-title">
+            <span className="project-number">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <h3>{project.title}</h3>
+          </div>
+          <p>{project.description}</p>
+          {isFeatured && story}
+          <div className="project-links">
+            {project.links
+              .filter((link) => link.type !== "linkedin")
+              .map((link) => (
+                <a
+                  href={link.url}
+                  key={link.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {link.label} <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+          </div>
+          <details className="project-detail">
+            <summary>
+              {isFeatured ? "More details" : "Problem, solution and my part"}
+            </summary>
+            {!isFeatured && story}
+            {project.detailedAnalysis.length > 0 && (
+              <ul>
+                {project.detailedAnalysis.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            )}
+            <div className="technology-list" aria-label="Technologies">
+              {project.skills.map((skill) => (
+                <span key={skill}>{skill}</span>
+              ))}
+            </div>
+          </details>
+          {project.imagePaths.length > 0 && (
+            <details className="photos-details">
+              <summary>
+                Photos & screenshots <span>({project.imagePaths.length})</span>
+              </summary>
+              <PhotoGallery project={project} />
+            </details>
+          )}
+        </div>
+      </article>
+    );
+  };
 
   return (
     <div className={`portfolio ${playing ? "playful-on" : "playful-off"}`}>
