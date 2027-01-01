@@ -2068,3 +2068,17 @@ h3 {
     font-size: 19px;
   }
 }
+.project-story {
+  margin: 0 0 18px;
+}
+.project-story dt {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.project-story dd {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+}

@@ -4,9 +4,9 @@ import { projects } from "./projects";
 export const portfolioData = {
   personalInfo: {
     name: "Omar El-Dardery",
-    role: "Full-Stack Developer",
+    role: "Solutions Engineer",
     email: "oadardery@gmail.com",
-    tagline: "Useful software, simpler systems, and thoughtfully directed AI.",
+    tagline: "Whole projects, in hardware, software or both.",
   },
   technicalSkills,
   conceptualSkills,
